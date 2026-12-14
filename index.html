@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataIQ - AI Data Analytics</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Data<span>IQ</span></div>
+    <div id="health" class="health" title="Status of the local AI model">Checking AI model...</div>
+  </header>
+
+  <main>
+    <!-- 1. Upload screen -->
+    <section id="uploadScreen" class="panel upload-panel">
+      <h1>Ask your data anything.</h1>
+      <p class="muted">Upload a CSV or Excel file. Use your own words: DataIQ matches them to your columns and values.</p>
+
+      <div class="dropzone">
+        <strong>Choose your dataset</strong>
+        <span>CSV, XLSX or XLS, up to 20 MB</span>
+        <input id="fileInput" type="file" accept=".csv,.xlsx,.xls">
+      </div>
+
+      <button id="uploadButton" class="primary" type="button">Upload dataset</button>
+      <div id="uploadStatus" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. Workspace -->
+    <section id="workspace" class="hidden">
+      <div class="panel workspace-head">
+        <div>
+          <h1 id="datasetTitle">Your dataset</h1>
+          <p id="datasetMeta" class="muted"></p>
+        </div>
+        <button id="changeFileButton" class="secondary" type="button">Upload another file</button>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="dashboard" type="button">Dashboard</button>
+        <button class="tab" data-tab="sql" type="button">SQL assistant</button>
+        <button class="tab" data-tab="analyst" type="button">AI analyst</button>
+      </nav>
+
+      <!-- Dashboard (chart agent) -->
+      <section id="dashboard" class="module panel">
+        <h2>Dashboard</h2>
+        <p class="muted">Describe what you want to see. The chart agent picks the best chart for each answer and explains why.</p>
+        <div class="prompt-row">
+          <input id="chartPrompt" type="text" placeholder="e.g. show sales by category and the trend over time">
+          <button id="dashboardButton" class="primary" type="button">Build dashboard</button>
+        </div>
+        <div class="agent-layout">
+          <aside id="agentPanel" class="agent hidden" aria-live="polite">
+            <h3>What the agent is doing</h3>
+            <ol id="agentLog" class="steps"></ol>
+          </aside>
+          <div>
+            <h3 id="dashTitle" class="dash-title hidden"></h3>
+            <div id="charts" class="charts"></div>
+            <div id="dashStatus" class="status"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SQL assistant -->
+      <section id="sql" class="module panel hidden">
+        <h2>SQL assistant</h2>
+        <p class="muted">Ask in plain English. The query is written, checked, fixed if needed, and run.</p>
+        <div class="prompt-row">
+          <input id="sqlPrompt" type="text" placeholder="e.g. cheapest bus from Chennai to Bangaluru after 6pm">
+          <button id="sqlButton" class="primary" type="button">Run query</button>
+        </div>
+        <ul id="sqlNotes" class="notes"></ul>
+        <pre id="sqlCode" class="code hidden"></pre>
+        <div id="sqlMeta" class="muted"></div>
+        <div id="sqlResult"></div>
+        <button id="downloadCsv" class="secondary hidden" type="button">Download result as CSV</button>
+      </section>
+
+      <!-- AI analyst -->
+      <section id="analyst" class="module panel hidden">
+        <h2>AI analyst</h2>
+        <p class="muted">Ask for insights or exact numbers. Follow-up questions are remembered.</p>
+        <div class="prompt-row">
+          <input id="analystPrompt" type="text" placeholder="e.g. what are the main insights in this data?">
+          <button id="analystButton" class="primary" type="button">Ask</button>
+        </div>
+        <div id="chat" class="chat"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer>DataIQ runs on your computer. Your data is not sent to the internet.</footer>
+</body>
+</html>
